@@ -1,7 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.http import HttpResponseRedirect
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect 
 
 
 # Create your views here.
@@ -13,8 +13,11 @@ def index(request):
 
 def login_view(request):
     if request.method == 'POST':
-        username = request.POST.get('email')
+        username = request.POST.get('usuario')
         password = request.POST.get('senha')
+
+        print(f"Username: {username}, Password: {password}")
+        
         user = authenticate(request, username=username, password=password)
         if user is not None:
             login(request, user)
@@ -44,3 +47,9 @@ def home_view(request):
 
 def gerencia_view(request):
     return render(request, 'accounts/gerencia.html')
+
+def membros_view(request):
+    return render(request, 'areamembros.html')
+    
+def admins_view(request):
+    return render(request, 'admins.html')
