@@ -7,6 +7,6 @@ urlpatterns = [
     path('gerencia/', gerencia_view, name='gerencia'),
     path('login/', login_view, name='login'),
     path('logout/', logout_view, name='logout'),
-    path('membros/', membros_view, name='areamembros'),
-   # path('admins/', admins_view, name='areaadmins'),
+    path('membros/', membros_view, name='membros'),
+    path('admins/', admins_view, name='admins'),
 ]

@@ -1,10 +1,26 @@
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.decorators import login_required, user_passes_test
 from django.http import HttpResponseRedirect
 from django.shortcuts import render, redirect 
 
 
 # Create your views here.
+
+def esta_no_grupo(user, groups):
+     if user.is_superuser:
+          return True
+     return user.groups.filter(name__in=groups).exists()
+    
+def is_admin_or_superuser(user):
+    return esta_no_grupo(user, ['Administrador'])
+
+def is_gerente_or_superuser(user):
+    return esta_no_grupo(user, ['Gerente'])
+
+
+def is_membro_simples(user):
+    return esta_no_grupo(user, ['Membro Simples'])
 
 def index(request):
 
@@ -19,14 +35,28 @@ def login_view(request):
         print(f"Username: {username}, Password: {password}")
         
         user = authenticate(request, username=username, password=password)
+        
         if user is not None:
             login(request, user)
             messages.success(request, f'Bem-vindo, {user.username}!')
 
+             # 🚨 LINHA DE DEBUG:
+            print(f"{user.groups.all()}")
+            # --------------------
+
             if user.is_superuser:
-                return redirect('gerencia')
+                return redirect('admin:index')
+            
+            elif user.groups.filter(name='Administrador').exists():
+                    return redirect ('admins')
+            
+            elif user.groups.filter(name='Gerente').exists():
+                    return redirect ('gerencia')
+            
             else:
-                return redirect('home')
+                return redirect('membros')
+            
+        
             # premisao_grupos = user.get_group_permissions()
             # print(premisao_grupos)
 
@@ -44,12 +74,14 @@ def logout_view(request):
 def home_view(request):
     return render(request, 'accounts/home.html')
 
-
+@user_passes_test(is_gerente_or_superuser)
 def gerencia_view(request):
     return render(request, 'accounts/gerencia.html')
 
+@login_required
 def membros_view(request):
-    return render(request, 'areamembros.html')
-    
+    return render(request, 'accounts/membros.html')
+
+@user_passes_test(is_admin_or_superuser)
 def admins_view(request):
-    return render(request, 'admins.html')
+    return render(request, 'accounts/admins.html')
