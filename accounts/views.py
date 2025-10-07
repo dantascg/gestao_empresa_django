@@ -3,9 +3,26 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.http import HttpResponseRedirect
 from django.shortcuts import render, redirect 
+from .models import Pessoa, Endereco
 
 
 # Create your views here.
+
+def profile_view(request):
+    try:
+          pessoa = Pessoa.objects.get(usuario=request.user)
+          endereco = Endereco.objects.filter(moradores=pessoa).first()
+    except Pessoa.DoesNotExist:
+        pessoa = None
+        endereco = None
+    
+    context = {
+        'user': request.user,      # Dados nativos (username, email)
+        'pessoa': pessoa,          # Seus dados personalizados (CPF, etc.)
+        'endereco': endereco,      # O endereço
+        }
+    return render(request, 'accounts/profile.html', context)
+
 
 def esta_no_grupo(user, groups):
      if user.is_superuser:

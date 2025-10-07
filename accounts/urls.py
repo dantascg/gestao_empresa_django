@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import login_view, index, logout_view, home_view, gerencia_view, membros_view, admins_view
+from .views import login_view, index, logout_view, home_view, gerencia_view, membros_view, admins_view, profile_view
 
 urlpatterns = [
     path('', index, name='index'),
@@ -9,4 +9,5 @@ urlpatterns = [
     path('logout/', logout_view, name='logout'),
     path('membros/', membros_view, name='membros'),
     path('admins/', admins_view, name='admins'),
+    path('profile/', profile_view, name='profile')
 ]

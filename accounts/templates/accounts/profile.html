@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Meu Perfil - {{ user.username }}</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Página de Perfil</h1>
+        <p>Usuário Logado: <strong>{{ user.username }}</strong></p>
+        <p><a href="{% url 'logout' %}">Sair</a></p>
+    </header>
+
+    <hr>
+
+    <h2>1. Dados Pessoais</h2>
+    {% if pessoa %}
+    <p>Nome: <strong>{{ pessoa.nome }}</strong></p>
+    <p>E-mail: <strong>{{ user.email }}</strong></p>
+    <p>CPF: <strong>{{ pessoa.cpf }}</strong></p>
+    {% if pessoa.role %}
+    <p>Função/Cargo: <strong>{{ pessoa.role }}</strong></p>
+    {% endif %}
+
+    {% else %}
+    <div style="color: red; border: 1px solid red; padding: 10px;">
+        <p>⚠️ **ATENÇÃO:** Os dados pessoais (Pessoa) não foram encontrados. Por favor, complete seu cadastro.</p>
+    </div>
+    {% endif %}
+
+    <hr>
+
+    <h2>2. Informações de Endereço</h2>
+    {% if endereco %}
+    <p>CEP: <strong>{{ endereco.cep }}</strong></p>
+    <p>Logradouro: <strong>{{ endereco.logradouro }}, {{ endereco.numero }}</strong></p>
+    <p>Bairro: <strong>{{ endereco.bairro }}</strong></p>
+    <p>Cidade/UF: <strong>{{ endereco.cidade }}/{{ endereco.estado }}</strong></p>
+    {% else %}
+    <div style="color: orange; border: 1px solid orange; padding: 10px;">
+        <p>⚠️ **ATENÇÃO:** O endereço não foi cadastrado.</p>
+    </div>
+    {% endif %}
+
+    <hr>
+    <p>Esta é uma página de perfil **única** usada por Administradores, Gerentes e Membros Comuns.</p>
+
+</body>
